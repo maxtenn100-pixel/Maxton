@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a thoughtful ski-day plan based on your group and conditions.">
+    <meta name="theme-color" content="#183442">
+    <title>Dayline | Ski-Day Planner</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #183442;
+        --muted: #5d737e;
+        --paper: #f4f7f6;
+        --white: #fff;
+        --green: #1b6b5b;
+        --green-dark: #145448;
+        --line: #dbe5e2;
+        --amber: #f2bc71;
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.6;
+      }
+      a { color: var(--green-dark); }
+      a:focus-visible, button:focus-visible, select:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+      .topbar { color: var(--white); background: var(--ink); }
+      .topbar-inner {
+        display: flex;
+        width: min(1040px, calc(100% - 40px));
+        min-height: 66px;
+        align-items: center;
+        justify-content: space-between;
+        margin: auto;
+      }
+      .logo { color: var(--white); font-weight: 800; letter-spacing: .03em; text-decoration: none; }
+      .logo span { color: var(--amber); }
+      .topbar a:not(.logo) { color: #e7f0ed; font-size: .9rem; }
+      main { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 62px 0 86px; }
+      .eyebrow { margin: 0 0 10px; color: var(--green); font-size: .74rem; font-weight: 800; letter-spacing: .14em; }
+      h1, h2, h3 { margin-top: 0; line-height: 1.2; }
+      h1 { max-width: 700px; margin-bottom: 12px; font-size: clamp(2.5rem, 7vw, 4.8rem); letter-spacing: -.06em; }
+      .lede { max-width: 660px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+      .planner {
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: 20px;
+        align-items: start;
+        margin-top: 38px;
+      }
+      .panel { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: 0 14px 40px rgb(24 52 66 / 5%); }
+      .panel h2 { margin-bottom: 8px; font-size: 1.35rem; letter-spacing: -.03em; }
+      .panel-intro { margin: 0 0 24px; color: var(--muted); font-size: .92rem; }
+      .field { margin-top: 17px; }
+      label { display: block; margin-bottom: 7px; font-size: .88rem; font-weight: 700; }
+      select {
+        width: 100%;
+        min-height: 46px;
+        padding: 8px 36px 8px 12px;
+        border: 1px solid #bdceca;
+        border-radius: 6px;
+        color: var(--ink);
+        background: var(--white);
+        font: inherit;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      button {
+        min-height: 46px;
+        padding: 0 17px;
+        border: 0;
+        border-radius: 6px;
+        color: var(--white);
+        background: var(--green);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover { background: var(--green-dark); }
+      button.secondary { border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+      button.secondary:hover { background: var(--paper); }
+      .result { min-height: 370px; }
+      .result-empty { display: grid; min-height: 300px; place-content: center; text-align: center; }
+      .mountain-mark { margin-bottom: 14px; color: var(--green); font-size: 2.7rem; }
+      .result-empty h2 { margin-bottom: 8px; font-size: 1.3rem; }
+      .result-empty p { max-width: 300px; margin: 0 auto; color: var(--muted); font-size: .92rem; }
+      .result-content[hidden] { display: none; }
+      .result-header { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+      .result-header h2 { margin-bottom: 5px; font-size: 1.55rem; }
+      .result-header p { margin: 0; color: var(--muted); }
+      .score {
+        display: grid;
+        width: 70px;
+        height: 70px;
+        flex: 0 0 70px;
+        place-content: center;
+        border-radius: 50%;
+        color: var(--green-dark);
+        background: #e4f2ec;
+        text-align: center;
+        font-size: 1.14rem;
+        font-weight: 800;
+      }
+      .score small { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .06em; }
+      .plan-list { display: grid; gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
+      .plan-list li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+      .step { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: var(--green-dark); background: #e4f2ec; font-size: .8rem; font-weight: 800; }
+      .plan-list strong { display: block; margin-bottom: 3px; }
+      .plan-list p { margin: 0; color: var(--muted); font-size: .9rem; }
+      .safety-note { padding: 13px 15px; border-left: 3px solid var(--amber); color: #644922; background: #fff7eb; font-size: .85rem; }
+      .fine-print { margin: 18px 0 0; color: var(--muted); font-size: .78rem; }
+      footer { padding: 18px 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .82rem; }
+      footer p { margin: 0; }
+      @media (max-width: 760px) {
+        .planner { grid-template-columns: 1fr; }
+        .result { min-height: 0; }
+        main { padding-top: 44px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="scratch.html">DAY<span>LINE</span></a>
+        <a href="scratch.html">← Back to Mountain Notes</a>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow">YOUR DAY, YOUR PACE</p>
+      <h1>Make a day that fits your crew.</h1>
+      <p class="lede">Choose your group’s comfort level and the kind of day you want. Dayline turns those choices into a flexible plan—not a race to the most runs.</p>
+
+      <div class="planner">
+        <form class="panel" id="planner-form">
+          <h2>Set the scene</h2>
+          <p class="panel-intro">No live resort data here—just a thoughtful starting point for your own plan.</p>
+          <div class="field">
+            <label for="ability">Group’s comfort on skis</label>
+            <select id="ability" name="ability">
+              <option value="new">New to skiing</option>
+              <option value="some" selected>Comfortable on easy runs</option>
+              <option value="confident">Confident on varied terrain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="conditions">What are the conditions like?</label>
+            <select id="conditions" name="conditions">
+              <option value="fresh">Fresh snow</option>
+              <option value="groomed" selected>Groomed and clear</option>
+              <option value="firm">Firm or icy in places</option>
+              <option value="busy">Busy mountain day</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="energy">Group energy today</label>
+            <select id="energy" name="energy">
+              <option value="chill">Relaxed—lots of breaks</option>
+              <option value="steady" selected>Steady—mix it up</option>
+              <option value="high">High—make the most of it</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duration">How long do you have?</label>
+            <select id="duration" name="duration">
+              <option value="half">A half day</option>
+              <option value="full" selected>A full day</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit">Build my plan</button>
+            <button class="secondary" type="reset">Start over</button>
+          </div>
+        </form>
+
+        <section class="panel result" aria-label="Your ski-day plan" aria-live="polite">
+          <div class="result-empty" id="empty-state">
+            <div class="mountain-mark" aria-hidden="true">△</div>
+            <h2>Your mountain day starts here.</h2>
+            <p>Pick your group’s comfort, conditions, and pace to get a plan tailored to your choices.</p>
+          </div>
+          <div class="result-content" id="result-content" hidden>
+            <div class="result-header">
+              <div>
+                <p class="eyebrow">A FLEXIBLE STARTING POINT</p>
+                <h2 id="plan-title">Your ski-day plan</h2>
+                <p id="plan-summary"></p>
+              </div>
+              <div class="score" id="fit-score" aria-label="Plan fit score"></div>
+            </div>
+            <ol class="plan-list" id="plan-list"></ol>
+            <p class="safety-note" id="safety-note"></p>
+            <p class="fine-print">This planner is for inspiration, not live trail or safety advice. Check resort updates, follow posted signs, and choose terrain that matches the least experienced person in your group.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>Dayline · A small student-made ski-day planner</p>
+    </footer>
+    <script>
+      const form = document.querySelector("#planner-form");
+      const emptyState = document.querySelector("#empty-state");
+      const resultContent = document.querySelector("#result-content");
+      const planList = document.querySelector("#plan-list");
+
+      const terrainByAbility = {
+        new: "Stay on beginner terrain and consider booking a lesson.",
+        some: "Warm up on familiar easy runs, then choose a comfortable next step.",
+        confident: "Start with a familiar run before exploring terrain that suits the group."
+      };
+
+      const conditionNotes = {
+        fresh: "Fresh snow can hide changing terrain. Keep speeds controlled and give each other space.",
+        groomed: "Use the clear start to find a comfortable rhythm before changing terrain.",
+        firm: "Take extra care on firm snow; choose terrain where everyone can stay in control.",
+        busy: "On a busy day, leave extra space and agree on obvious meeting points before splitting up."
+      };
+
+      function buildPlan(answers) {
+        const halfDay = answers.duration === "half";
+        const firstStop = terrainByAbility[answers.ability];
+        const breakPlan = answers.energy === "chill"
+          ? "Take an early warm-up break, then pause whenever the group wants a reset."
+          : answers.energy === "high"
+            ? "Build in a proper mid-day break so everyone can keep making good decisions."
+            : "Take a short morning pause and a longer lunch break to keep the pace steady.";
+        const finishPlan = answers.energy === "high"
+          ? "Finish with a favorite run while the group is still feeling good."
+          : "Wrap up with a familiar, comfortable run and leave time to return gear.";
+        const steps = [
+          ["Meet & check in", "Review the resort’s current conditions, agree on a buddy plan, and choose a clear meeting point."],
+          ["Warm up", firstStop],
+          ["Reset", breakPlan],
+          ["Finish well", finishPlan]
+        ];
+        if (halfDay) {
+          steps.splice(2, 1);
+        }
+
+        const scoreBase = { new: 82, some: 88, confident: 86 }[answers.ability];
+        const scoreAdjust = {
+          fresh: answers.ability === "new" ? -8 : 0,
+          groomed: 4,
+          firm: -5,
+          busy: -3
+        }[answers.conditions];
+        const score = Math.max(70, Math.min(98, scoreBase + scoreAdjust));
+        const title = answers.conditions === "fresh"
+          ? "A fresh-snow day"
+          : answers.conditions === "busy"
+            ? "A thoughtful crowd-day"
+            : answers.conditions === "firm"
+              ? "A steady-conditions day"
+              : "A smooth-start day";
+        const summary = `${halfDay ? "Half day" : "Full day"} · ${answers.energy === "chill" ? "Relaxed pace" : answers.energy === "high" ? "High energy" : "Steady pace"}`;
+
+        return { steps, score, title, summary, safety: conditionNotes[answers.conditions] };
+      }
+
+      function renderPlan(plan) {
+        document.querySelector("#plan-title").textContent = plan.title;
+        document.querySelector("#plan-summary").textContent = plan.summary;
+        const score = document.querySelector("#fit-score");
+        score.textContent = "";
+        score.setAttribute("aria-label", `Plan fit score: ${plan.score} out of 100`);
+        const scoreNumber = document.createElement("span");
+        scoreNumber.textContent = String(plan.score);
+        const scoreCaption = document.createElement("small");
+        scoreCaption.textContent = "FIT";
+        score.append(scoreNumber, scoreCaption);
+
+        planList.replaceChildren();
+        plan.steps.forEach(([heading, detail], index) => {
+          const item = document.createElement("li");
+          const step = document.createElement("span");
+          step.className = "step";
+          step.setAttribute("aria-hidden", "true");
+          step.textContent = String(index + 1).padStart(2, "0");
+          const copy = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = heading;
+          const description = document.createElement("p");
+          description.textContent = detail;
+          copy.append(title, description);
+          item.append(step, copy);
+          planList.append(item);
+        });
+
+        document.querySelector("#safety-note").textContent = plan.safety;
+        emptyState.hidden = true;
+        resultContent.hidden = false;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const answers = Object.fromEntries(new FormData(form));
+        renderPlan(buildPlan(answers));
+      });
+
+      form.addEventListener("reset", () => {
+        window.setTimeout(() => {
+          resultContent.hidden = true;
+          emptyState.hidden = false;
+          planList.replaceChildren();
+        }, 0);
+      });
+    </script>
+  </body>
+</html>
