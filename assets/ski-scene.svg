@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+  <title id="title">Skiing in the mountains</title>
+  <desc id="desc">A skier carves down a snowy alpine slope below distant blue peaks.</desc>
+  <rect width="1000" height="680" fill="#dce9e7"/>
+  <circle cx="786" cy="142" r="66" fill="#f3c98d"/>
+  <path d="M0 355 205 119l177 236 130-157 241 264H0Z" fill="#829ba1"/>
+  <path d="m205 119 74 99-60-17-32 44-27-33-45 33Zm307 79 90 125-68-22-35 33-38-47-51 26Z" fill="#f8fbf8"/>
+  <path d="m0 441 260-213 257 251 210-183 273 204v180H0Z" fill="#587c7c"/>
+  <path d="m260 228 86 83-70-17-45 39-48-39-56 34Zm467 68 106 86-83-19-48 38-42-43-64 31Z" fill="#f7faf6"/>
+  <path d="M0 468c145-30 252-56 379-41 146 16 269 100 621 14v239H0Z" fill="#f2f6f1"/>
+  <path d="M71 680c174-92 306-133 479-114 138 15 236 65 450 49" fill="none" stroke="#d1dfdb" stroke-width="7" stroke-linecap="round"/>
+  <path d="M435 562c51-8 85-3 116 9" fill="none" stroke="#d1dfdb" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(583 466) rotate(25)">
+    <path d="M-39 99h88" fill="none" stroke="#d27b45" stroke-width="8" stroke-linecap="round"/>
+    <path d="m0 48 9 32" fill="none" stroke="#193b4a" stroke-width="13" stroke-linecap="round"/>
+    <path d="m4 57-28-27m32 27 33-20" fill="none" stroke="#193b4a" stroke-width="7" stroke-linecap="round"/>
+    <path d="m8 80 22 17m-22-17-23 13" fill="none" stroke="#d27b45" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="0" cy="37" r="11" fill="#d27b45"/>
+    <path d="m-13 36 25-2-2-8-18-3Z" fill="#193b4a"/>
+  </g>
+  <path d="M101 568c81-35 150-37 221-15" fill="none" stroke="#d4e2de" stroke-width="4" stroke-linecap="round"/>
+  <path d="M798 532c57-23 104-25 151-12" fill="none" stroke="#d4e2de" stroke-width="4" stroke-linecap="round"/>
+</svg>
